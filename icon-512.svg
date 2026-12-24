@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#143a6b"/>
+      <stop offset="100%" stop-color="#1f5394"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <rect x="0" y="388" width="512" height="124" rx="0" fill="#b33025" opacity="0.92"/>
+  <rect x="0" y="388" width="512" height="124" fill="url(#bg)" opacity="0.01"/>
+  <path d="M120 0 H392 Q512 0 512 108 V404 Q512 512 392 512 H120 Q0 512 0 404 V108 Q0 0 120 0 Z" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="10"/>
+  <!-- Stylized Smartphone -->
+  <rect x="172" y="88" width="168" height="276" rx="28" fill="#ffffff"/>
+  <rect x="190" y="120" width="132" height="196" rx="10" fill="#eaf1fa"/>
+  <circle cx="256" cy="340" r="10" fill="#143a6b"/>
+  <!-- Warm heart / shield inside phone -->
+  <path d="M256 170 L296 186 V222 C296 250 278 272 256 284 C234 272 216 250 216 222 V186 Z" fill="#1b6b4a"/>
+  <path d="M238 224 L250 236 L276 208" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Five-point star nod to Chile -->
+  <polygon points="104,132 112,156 138,156 117,171 125,195 104,180 83,195 91,171 70,156 96,156" fill="#ffd966"/>
+  <text x="256" y="458" font-family="Arial, sans-serif" font-size="48" font-weight="800" fill="#ffffff" text-anchor="middle">CHILE</text>
+</svg>
