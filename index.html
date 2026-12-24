@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#123968" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ConectaMayor" />
+  <meta name="description" content="Aplicación móvil de alfabetización digital cálida, interactiva y segura para personas mayores en Chile." />
+  <title>Conecta Mayor Chile</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon-512.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">★</div>
+        <div class="brand-text">
+          <div class="brand-title">Conecta Mayor Chile</div>
+          <div class="brand-sub" id="headerSub">Tu guía digital paso a paso</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="header-icon-btn" id="quickSoundBtn" type="button" aria-label="Activar o silenciar sonidos de ánimo">
+          <span aria-hidden="true">🔔</span>
+        </button>
+        <button class="header-icon-btn" id="quickFontBtn" type="button" aria-label="Cambiar tamaño de letra">
+          <span aria-hidden="true">Aa+</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- VIEW: INICIO -->
+      <section id="view-home" class="view active" aria-label="Inicio">
+        <div class="card hero-card">
+          <svg class="hero-mountains" viewBox="0 0 540 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 100 L0 68 L72 34 L132 58 L210 18 L288 54 L366 26 L444 52 L505 32 L540 50 L540 100 Z" fill="#ffffff"/>
+          </svg>
+          <div class="hero-content">
+            <div class="hero-top-row">
+              <span class="eyebrow">CHILE · A SU RITMO</span>
+              <button type="button" class="greeting-edit-btn" id="editNameBtn">✏️ Mi nombre</button>
+            </div>
+            <h2 id="heroGreeting">¡Bienvenido/a!</h2>
+            <p>Cada pequeño paso cuenta. Aprenda a usar su celular con calma, alegría y total seguridad.</p>
+            <div class="hero-stats-strip">
+              <span class="hero-stat-pill" id="heroPointsPill">⭐ 0 pts</span>
+              <span class="hero-stat-pill" id="heroBadgesPill">🏅 0 / 8 medallas</span>
+            </div>
+            <button class="btn btn-white btn-block" id="continueBtn" type="button">
+              Continuar aprendiendo →
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Challenge -->
+        <div class="card daily-card" id="dailyChallengeCard"></div>
+
+        <!-- Global Progress + Medals -->
+        <div class="card">
+          <div class="progress-summary">
+            <div class="progress-ring" id="progressRing" style="--pct:0%">
+              <div class="progress-ring-inner" id="progressPct">0%</div>
+            </div>
+            <div style="flex:1">
+              <strong id="progressLabel">0 de 8 módulos completados</strong>
+              <div class="muted small" id="progressTasks">Marque las prácticas dentro de cada módulo.</div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong class="small">Mis medallas del curso</strong>
+              <span class="muted small" id="medalsCountText">Complete módulos para ganarlas</span>
+            </div>
+            <div class="badges-grid" id="badgesGrid"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:800;margin-bottom:6px;">¿Qué celular usa usted?</div>
+          <div class="muted small" style="margin-bottom:10px;">Así mostramos solo los pasos que sirven para su equipo.</div>
+          <div class="device-pills" id="homeDevicePills">
+            <button type="button" class="chip" data-device="android">Android</button>
+            <button type="button" class="chip" data-device="iphone">iPhone</button>
+            <button type="button" class="chip" data-device="ambos">Ver ambos</button>
+          </div>
+        </div>
+
+        <h3 class="section-title">¿Qué desea hacer hoy?</h3>
+        <div class="quick-grid">
+          <button type="button" class="quick-tile" data-goto="modules">
+            <div class="tile-emoji" aria-hidden="true">📘</div>
+            <div>
+              <strong>Los 8 Módulos</strong>
+              <span>Paso a paso y con voz</span>
+            </div>
+          </button>
+          <button type="button" class="quick-tile amber" data-goto="practice" data-practice="scam">
+            <div class="tile-emoji" aria-hidden="true">🕵️</div>
+            <div>
+              <strong>Detector de Estafas</strong>
+              <span>Casos reales de Chile</span>
+            </div>
+          </button>
+          <button type="button" class="quick-tile green" data-goto="practice" data-practice="memory">
+            <div class="tile-emoji" aria-hidden="true">🧩</div>
+            <div>
+              <strong>Memoria de Iconos</strong>
+              <span>Juego ágil y entretenido</span>
+            </div>
+          </button>
+          <button type="button" class="quick-tile red" data-goto="help">
+            <div class="tile-emoji" aria-hidden="true">🆘</div>
+            <div>
+              <strong>Ayuda Chile</strong>
+              <span>131, 133, 1212, SENAMA</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>💡 Recuerde siempre</strong>
+            <span class="offline-dot" id="offlineBadge">Lista offline</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0;font-size:0.92rem;">
+            Hoy hasta las páginas falsas muestran <strong>candado</strong>. Mire siempre que termine en <strong>.gob.cl</strong> (Estado) o en el nombre exacto de su banco (ej. <strong>bancoestado.cl</strong>).
+          </p>
+        </div>
+      </section>
+
+      <!-- VIEW: MÓDULOS -->
+      <section id="view-modules" class="view" aria-label="Módulos del curso">
+        <div id="modulesListContainer">
+          <div style="margin-bottom:12px;">
+            <h2 style="margin:0 0 4px;color:var(--primary);font-size:1.38rem;">Los 8 Módulos</h2>
+            <div class="muted small">Cada módulo tiene su color y su medalla. Toque uno para leerlo o escucharlo.</div>
+          </div>
+          <div id="modulesList"></div>
+        </div>
+        <div id="lessonContainer" style="display:none;"></div>
+      </section>
+
+      <!-- VIEW: PRACTICAR -->
+      <section id="view-practice" class="view" aria-label="Zona de práctica">
+        <h2 style="margin:0 0 4px;color:var(--primary);font-size:1.38rem;">Practicar jugando</h2>
+        <div class="muted small" style="margin-bottom:12px;">Aquí equivocarse es aprender. ¡Sume puntos sin ningún riesgo!</div>
+
+        <div class="chip-row" style="margin-bottom:14px;" id="practiceTabs">
+          <button type="button" class="chip active" data-ptab="scam">🕵️ Estafas</button>
+          <button type="button" class="chip" data-ptab="domain">🔗 Enlaces</button>
+          <button type="button" class="chip" data-ptab="status">📶 Panel</button>
+          <button type="button" class="chip" data-ptab="memory">🧩 Memoria</button>
+          <button type="button" class="chip" data-ptab="password">🔑 Claves</button>
+        </div>
+
+        <div id="practiceContent"></div>
+      </section>
+
+      <!-- VIEW: AYUDA CHILE -->
+      <section id="view-help" class="view" aria-label="Ayuda rápida en Chile">
+        <h2 style="margin:0 0 4px;color:var(--accent);font-size:1.38rem;">Ayuda Rápida Chile</h2>
+        <div class="muted small" style="margin-bottom:12px;">Toque cualquier tarjeta desde su celular para llamar directamente.</div>
+
+        <div class="scam-alert" style="margin-top:0;">
+          <strong>¿Cree que fue estafado o le robaron el celular?</strong>
+          1) Mantenga la calma. 2) Llame primero al <strong>1212</strong> (o <strong>800 80 20 20</strong> en BancoEstado). 3) Bloquee su chip con su compañía. 4) Denuncie en <strong>Carabineros (133)</strong> o <strong>PDI (134)</strong>.
+        </div>
+
+        <h3 class="section-title">Números de emergencia y bancos</h3>
+        <div class="emergency-list" id="urgentCalls"></div>
+
+        <h3 class="section-title">Orientación y servicios del Estado</h3>
+        <div class="emergency-list" id="officialCalls"></div>
+
+        <h3 class="section-title">Sitios web oficiales (.gob.cl / .cl)</h3>
+        <div id="officialLinksList"></div>
+      </section>
+
+      <!-- VIEW: AJUSTES -->
+      <section id="view-settings" class="view" aria-label="Ajustes y accesibilidad">
+        <h2 style="margin:0 0 4px;color:var(--primary);font-size:1.38rem;">Ajustes y Accesibilidad</h2>
+        <div class="muted small" style="margin-bottom:12px;">Adapte la aplicación para que le resulte lo más cómoda posible.</div>
+
+        <div class="card">
+          <div style="font-weight:800;margin-bottom:8px;">Su nombre (para el saludo)</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" id="settingsNameInput" class="pw-input" style="margin:0;flex:1;" placeholder="Ej. Sra. Rosa o Don Pedro" maxlength="28" />
+            <button type="button" class="btn btn-primary" id="saveNameSettingsBtn" style="min-height:54px;">Guardar</button>
+          </div>
+
+          <div style="font-weight:800;margin:16px 0 8px;">Tamaño de letra</div>
+          <div class="chip-row" id="fontSizePills">
+            <button type="button" class="chip" data-font="normal">Normal</button>
+            <button type="button" class="chip" data-font="large">Grande</button>
+            <button type="button" class="chip" data-font="xlarge">Muy grande</button>
+          </div>
+
+          <div class="switch-row" style="margin-top:12px;">
+            <div>
+              <strong>Modo alto contraste</strong>
+              <div class="muted small">Fondo negro y letra amarilla/blanca</div>
+            </div>
+            <button type="button" class="btn btn-soft" id="contrastToggle" style="min-height:46px;padding:8px 16px;">Apagado</button>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <strong>Sonidos de ánimo</strong>
+              <div class="muted small">Campanita suave al lograr avances</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="soundToggle" style="min-height:46px;padding:8px 16px;">Activo ✓</button>
+          </div>
+
+          <div style="font-weight:800;margin:14px 0 8px;">Mi celular</div>
+          <div class="chip-row" id="settingsDevicePills">
+            <button type="button" class="chip" data-device="android">Android</button>
+            <button type="button" class="chip" data-device="iphone">iPhone</button>
+            <button type="button" class="chip" data-device="ambos">Ambos</button>
+          </div>
+
+          <div style="font-weight:800;margin:14px 0 8px;">Velocidad de lectura en voz alta</div>
+          <div class="chip-row" id="ratePills">
+            <button type="button" class="chip" data-rate="0.82">Lenta</button>
+            <button type="button" class="chip" data-rate="0.96">Normal</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px;color:var(--primary);">Instalar en su celular</h3>
+          <p class="muted small" style="margin:0 0 10px;">Puede guardar esta guía como un ícono en la pantalla de su teléfono, y funciona sin internet.</p>
+          <button type="button" class="btn btn-primary btn-block" id="installPwaBtn" style="display:none;margin-bottom:10px;">
+            📲 Instalar Conecta Mayor Chile
+          </button>
+          <div class="platform-box">
+            <span class="platform-tag">Android (Chrome)</span>
+            <div class="small">Toque los <strong>3 puntos</strong> arriba a la derecha → <strong>"Agregar a la pantalla principal"</strong> o <strong>"Instalar app"</strong>.</div>
+          </div>
+          <div class="platform-box">
+            <span class="platform-tag ios">iPhone (Safari)</span>
+            <div class="small">Toque el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba) → <strong>"Agregar a inicio"</strong>.</div>
+          </div>
+        </div>
+
+        <div class="card" id="glossaryCard">
+          <h3 style="margin:0 0 8px;color:var(--primary);">Glosario sencillo</h3>
+          <input type="search" id="glossarySearch" class="pw-input" placeholder="Buscar una palabra (ej. Wi-Fi, caché, QR)..." aria-label="Buscar en glosario" />
+          <div id="glossaryList"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px;color:var(--primary);">Guía breve para acompañantes</h3>
+          <ul class="small" style="padding-left:20px;margin:0;">
+            <li style="margin-bottom:6px;">No le quite el celular de la mano: indique con palabras dónde tocar.</li>
+            <li style="margin-bottom:6px;">Haga sesiones cortas de 60–90 minutos con pausa.</li>
+            <li style="margin-bottom:6px;">Celebre cada pequeño avance y tenga paciencia infinita.</li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn btn-outline btn-block" id="resetProgressBtn">
+          Reiniciar mi progreso
+        </button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-btn active" data-nav="home">
+        <span class="nav-icon-wrap" aria-hidden="true">🏠</span>
+        <span>Inicio</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="modules">
+        <span class="nav-icon-wrap" aria-hidden="true">📘</span>
+        <span>Módulos</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="practice">
+        <span class="nav-icon-wrap" aria-hidden="true">🎯</span>
+        <span>Practicar</span>
+      </button>
+      <button type="button" class="nav-btn help-tab" data-nav="help">
+        <span class="nav-icon-wrap" aria-hidden="true">🆘</span>
+        <span>Ayuda</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="settings">
+        <span class="nav-icon-wrap" aria-hidden="true">⚙️</span>
+        <span>Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Name greeting modal -->
+  <div class="modal-backdrop" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+    <div class="modal-box">
+      <h3 id="nameModalTitle" style="margin:0 0 6px;color:var(--primary);">¿Cómo le gustaría que le saludemos?</h3>
+      <p class="muted small" style="margin:0 0 12px;">Este dato se guarda solo en su celular para saludarle con cariño.</p>
+      <input type="text" id="modalNameInput" class="pw-input" placeholder="Ej. Sra. Rosa, Don Carlos..." maxlength="28" />
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" class="btn btn-soft" id="closeNameModalBtn">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="saveNameModalBtn">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./course-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
